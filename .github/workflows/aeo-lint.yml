@@ -1,0 +1,16 @@
+name: aeo-lint
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+jobs:
+  gptbot-docs-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check docs HTML as GPTBot
+        # Demo check against example.com — replace with your own docs entry points.
+        run: python gptbot_docs_check.py --min-words 15 --base "https://example.com" "https://example.com/"
